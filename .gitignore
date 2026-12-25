@@ -1,0 +1,33 @@
+.env.local
+.env
+node_modules
+.next
+out
+data/twiggy_genie_v1.zip
+.pgdata
+.pgdata-local
+.npm-install.log
+.diag*.txt
+.eval-results
+next-env.d.ts
+*.tsbuildinfo
+
+# Neon local auth files
+.neon-*
+
+# Local tool and agent config
+.mcp.json
+.freebuff/
+
+# Scratch and log files
+*.log
+.kill*.txt
+
+# Generated eval output
+evals/results/
+
+# Dataset directory (redistribution rights not confirmed)
+data/twiggy_genie_v1/
+
+# Accidental local files
+powershell
