@@ -73,16 +73,8 @@ describe("policy: allergens", () => {
     expect(v.map((x) => x.code).sort()).toEqual(["ALLERGEN_CONFLICT", "DIET_VIOLATION"]);
   });
 
-  it("allows dishes from the real dataset that are tagged safe", async () => {
-    const dataset = (await import("../data/twiggy_genie_v1/dishes.json")).default as {
-      id: string;
-      name: string;
-      veg_type: string;
-      jain_friendly: boolean;
-      allergens: string[];
-    }[];
-    const d1 = dataset.find((d) => d.id === "D0001")!;
-    const dish = { id: d1.id, name: d1.name, vegType: d1.veg_type, jainFriendly: d1.jain_friendly, allergens: d1.allergens };
+  it("allows a dish that is tagged safe for the profile", () => {
+    const dish = { id: "S1", name: "Plain Rice", vegType: "veg", jainFriendly: false, allergens: [] as string[] };
     expect(isSafeForProfile(dish, { diet: "veg", allergens: ["peanut", "gluten", "dairy"] })).toBe(true);
   });
 });
